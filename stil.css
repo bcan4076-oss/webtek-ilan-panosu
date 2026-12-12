@@ -1,0 +1,108 @@
+/* ---------- Tasarım token'ları ---------- */
+:root {
+  --ton: 26;                                /* öğrenci numaramdan gelen ton */
+  --ana: hsl(var(--ton) 60% 35%);           /* ana renk */
+  --ana-koyu: hsl(var(--ton) 60% 27%);      /* düğme üstüne gelince */
+  --ana-acik: hsl(var(--ton) 60% 93%);      /* açık vurgu */
+  --zemin: hsl(var(--ton) 30% 97%);         /* sayfa arka planı */
+  --yazi: hsl(var(--ton) 15% 15%);          /* metin rengi */
+  --kenar: hsl(var(--ton) 20% 78%);         /* çerçeveler */
+  --hata: #c0392b;
+}
+
+/* ---------- Taban ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  background: var(--zemin);
+  color: var(--yazi);
+}
+
+a { color: var(--ana); }
+h2 { color: var(--ana); }
+
+:focus-visible {
+  outline: 3px solid hsl(var(--ton) 80% 55%);
+  outline-offset: 2px;
+}
+
+/* ---------- Üst bölüm ---------- */
+header {
+  background: var(--ana);
+  color: white;
+  padding: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 1rem + 2vw, 2.2rem);
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: .5rem 0 0;
+  padding: 0;
+}
+
+header a { color: white; }
+
+/* ---------- İçerik ---------- */
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ---------- Form ---------- */
+form { max-width: 32rem; }
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  padding: .5rem;
+  font: inherit;
+  border: 1px solid var(--kenar);
+  border-radius: .4rem;
+  background: white;
+}
+
+input[type="checkbox"] + label {
+  display: inline;
+  font-weight: normal;
+}
+
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--hata);
+}
+
+button {
+  background: var(--ana);
+  color: white;
+  border: 0;
+  padding: .6rem 1.2rem;
+  border-radius: .4rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--ana-koyu); }
+
+#basvuru-ileti { color: var(--ana); font-weight: 600; }
+
+/* ---------- Alt bölüm ---------- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--kenar);
+}
