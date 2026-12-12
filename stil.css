@@ -106,3 +106,27 @@ footer {
   padding: 1rem;
   border-top: 1px solid var(--kenar);
 }
+/* ---------- İlan ızgarası ---------- */
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.kart {
+  background: white;
+  border: 1px solid var(--kenar);
+  border-top: 4px solid var(--ana);
+  border-radius: .5rem;
+  padding: 1rem;
+}
+
+.kart h3 {
+  margin: 0 0 .25rem;
+  color: var(--ana);
+}
+
+.kart p { margin: .25rem 0; }
