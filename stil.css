@@ -142,3 +142,28 @@ footer {
 }
 
 .suzgec p { margin: 0; flex: 1 1 14rem; }
+
+/* ---------- Başvuracaklarım ---------- */
+.bolum-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+#liste-sayisi {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ana);
+}
+
+.kart {
+  display: flex;
+  flex-direction: column;
+}
+
+.basvur {
+  margin-top: auto;
+  align-self: flex-start;
+}

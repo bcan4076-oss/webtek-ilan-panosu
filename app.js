@@ -2,11 +2,42 @@
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
 const ADRES = "ilanlar.json";
+const ANAHTAR = "basvuracaklarim";                 // YENİ: localStorage anahtarı
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = listeyiOku();                 // YENİ: açılışta depodan oku
+
+// YENİ: Listeyi localStorage'dan okur. Yoksa ya da bozuksa boş dizi döner.
+function listeyiOku() {
+  try {
+    const dizi = JSON.parse(localStorage.getItem(ANAHTAR) ?? "[]");
+    return Array.isArray(dizi) ? dizi : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+// YENİ: Listeyi localStorage'a JSON metni olarak yazar.
+function listeyiYaz() {
+  try {
+    localStorage.setItem(ANAHTAR, JSON.stringify(basvuracaklarim));
+  } catch (e) {
+    // gizli sekme ya da dolu kota: liste yalnızca bu oturumda kalır
+  }
+}
+
+// YENİ: Başlığın yanındaki sayacı günceller.
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+// YENİ: Düğmenin yazısını, ilanın listede olup olmamasına göre belirler.
+function dugmeYazisi(id) {
+  return basvuracaklarim.includes(id) ? "Listemden çıkar" : "Listeme ekle";
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +64,13 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  // YENİ: kartın altındaki düğme
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.textContent = dugmeYazisi(ilan.id);
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);   // YENİ: dugme eklendi
   return li;
 }
 
@@ -62,6 +99,24 @@ function suz() {
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 
+// YENİ: Bütün kartlar için TEK dinleyici (olay delegasyonu).
+$("#ilanlar").addEventListener("click", (e) => {
+  const dugme = e.target.closest(".basvur");
+  if (!dugme) return;                                   // düğme dışına tıklandı
+
+  const id = Number(dugme.closest(".kart").dataset.id); // "2" → 2
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((x) => x !== id);   // çıkar
+  } else {
+    basvuracaklarim.push(id);                                    // ekle
+  }
+
+  listeyiYaz();
+  dugme.textContent = dugmeYazisi(id);
+  sayaciGuncelle();
+});
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -81,4 +136,5 @@ async function baslat() {
   }
 }
 
+sayaciGuncelle();   // YENİ: açılışta sayacı göster
 baslat();
