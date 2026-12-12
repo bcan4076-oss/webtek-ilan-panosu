@@ -130,3 +130,4 @@ footer {
 }
 
 .kart p { margin: .25rem 0; }
+#durum[data-durum="hata"] { color: var(--hata); font-weight: 600; }
